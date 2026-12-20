@@ -1,0 +1,3 @@
+import { Injectable, inject } from '@angular/core'; import { HttpClient } from '@angular/common/http'; import { environment } from '../../environments/environment'; import { Observable } from 'rxjs';
+@Injectable({providedIn:'root'}) export class ApiService { private http=inject(HttpClient); private base=environment.apiUrl;
+ get<T>(path:string):Observable<T>{return this.http.get<T>(`${this.base}/${path}`)} post<T>(path:string,data:unknown):Observable<T>{return this.http.post<T>(`${this.base}/${path}`,data)} put<T>(path:string,id:number,data:unknown):Observable<T>{return this.http.put<T>(`${this.base}/${path}/${id}`,data)} delete(path:string,id:number):Observable<void>{return this.http.delete<void>(`${this.base}/${path}/${id}`)} }
